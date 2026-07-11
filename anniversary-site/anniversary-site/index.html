@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient background layer, present behind every screen -->
+<div class="sky" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="stars" id="stars"></div>
+  <div class="hearts-field" id="heartsField"></div>
+</div>
+
+<!-- ================= GIFT SCREEN ================= -->
+<section id="giftScreen" class="screen active">
+  <p class="eyebrow">tap to begin</p>
+  <button id="giftBox" class="gift-box" aria-label="Open your gift">
+    <span class="gift-lid"></span>
+    <span class="gift-ribbon-v"></span>
+    <span class="gift-ribbon-h"></span>
+    <span class="gift-bow">🎀</span>
+    <span class="gift-base"></span>
+  </button>
+  <p class="hint">for someone I love, without measure</p>
+</section>
+
+<!-- ================= PASSWORD SCREEN ================= -->
+<section id="passwordScreen" class="screen">
+  <div class="fold-badge" aria-hidden="true">💙</div>
+  <h1 class="cute-title">A Little Surprise For Someone Special 💙</h1>
+  <p class="subtitle">Enter our secret password.</p>
+  <form id="passwordForm" class="password-form" autocomplete="off">
+    <input type="password" id="passwordInput" class="password-input" placeholder="•••••••" aria-label="Secret password">
+    <button type="submit" class="btn-primary">Open My Gift</button>
+  </form>
+  <p id="passwordError" class="password-error" aria-live="polite"></p>
+</section>
+
+<!-- ================= MAIN SITE ================= -->
+<main id="mainSite" class="site">
+
+  <!-- Music control -->
+  <button id="musicToggle" class="music-btn" aria-label="Play music">
+    <span class="music-icon">🎵</span>
+  </button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="C:\Users\nonta\Desktop\web\nastelbom-happy-birthday-471481.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Easter egg heart -->
+  <button id="easterHeart" class="easter-heart" aria-label="A tiny secret">💙</button>
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="stitched-corner tl"></div>
+    <div class="stitched-corner br"></div>
+    <h1 class="hero-title">Happy Anniversary <span class="heart-pulse">💙</span></h1>
+    <p class="hero-sub">A small corner of the internet, wrapped up and made only for you.</p>
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+      <p>scroll gently</p>
+    </div>
+  </section>
+
+  <!-- LOVE LETTER -->
+  <section class="letter reveal">
+    <p class="section-eyebrow">003 — a note, unfolded</p>
+    <h2 class="section-title">A Letter, Just For You</h2>
+    <div class="letter-paper">
+      <p id="typewriterText" class="typewriter" aria-live="polite"></p>
+      <span class="caret" aria-hidden="true">|</span>
+    </div>
+  </section>
+
+  <!-- COUNTER -->
+  <section class="counter reveal">
+    <p class="section-eyebrow">the number that keeps growing</p>
+    <h2 class="section-title">We've Been Together For</h2>
+    <div class="counter-days">
+      <span id="dayCount">0</span>
+      <span class="heart-beat" aria-hidden="true">💙</span>
+    </div>
+    <p class="counter-label">days, and counting</p>
+    <div class="counter-breakdown">
+      <div class="counter-chip"><span id="yearCount">0</span><small>years</small></div>
+      <div class="counter-chip"><span id="monthCount">0</span><small>months</small></div>
+      <div class="counter-chip"><span id="dayOnlyCount">0</span><small>days</small></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery reveal">
+    <p class="section-eyebrow">held onto, on purpose</p>
+    <h2 class="section-title">Our Memories</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="videos reveal">
+    <p class="section-eyebrow">the ones that move</p>
+    <h2 class="section-title">Little Moments, Caught on Camera</h2>
+    <div class="video-grid" id="videoGrid">
+      <div class="video-card">
+        <video controls preload="metadata" poster="">
+          <source src="assets/videos/memory1.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">Add your favorite video here</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline reveal">
+    <p class="section-eyebrow">how we got here</p>
+    <h2 class="section-title">Our Story So Far</h2>
+    <div class="timeline-track" id="timelineTrack"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-fold" aria-hidden="true"></div>
+    <p class="footer-line">Made with 💙 just for you</p>
+    <p class="footer-sub">Happy Anniversary</p>
+  </footer>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxCaption" class="lightbox-caption"></p>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Next">›</button>
+</div>
+
+<!-- EASTER EGG POPUP -->
+<div id="easterPopup" class="easter-popup" aria-hidden="true">
+  <div class="easter-card">
+    <p>I Love You More Than Words Can Say 💙</p>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>

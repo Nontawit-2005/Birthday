@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS VARIABLES - Easy customization
+        ======================================== */
+        :root {
+            --primary-color: #f8b4d9;      /* Soft pink */
+            --secondary-color: #a8d5e5;    /* Soft blue */
+            --accent-color: #ffd6a5;       /* Soft peach */
+            --text-color: #4a4a4a;         /* Dark gray */
+            --text-light: #7a7a7a;         /* Light gray */
+            --background: #ffffff;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ========================================
+           RESET & BASE STYLES
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           MAIN CONTAINER
+        ======================================== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            left: 20%;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '🌟';
+            position: absolute;
+            top: 40px;
+            right: 20%;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite 1s;
+        }
+
+        /* Main birthday title */
+        .birthday-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* Subtitle message - CUSTOMIZE THIS */
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: 300;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            animation: slideUp 1s ease-out 0.2s backwards;
+        }
+
+        /* ========================================
+           SURPRISE BUTTON
+        ======================================== */
+        .surprise-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color), #e891b9);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(248, 180, 217, 0.4);
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease-out 0.4s backwards;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(248, 180, 217, 0.5);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(0);
+        }
+
+        .surprise-btn.clicked {
+            background: linear-gradient(135deg, var(--secondary-color), #8bc4d6);
+            box-shadow: 0 8px 30px rgba(168, 213, 229, 0.4);
+        }
+
+        /* ========================================
+           HIDDEN LETTER/MESSAGE SECTION
+        ======================================== */
+        .letter-section {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.8s ease, max-height 0.8s ease;
+            margin-top: 40px;
+        }
+
+        .letter-section.visible {
+            opacity: 1;
+            max-height: 2000px;
+        }
+
+        .letter-card {
+            background: linear-gradient(145deg, #fefefe, #f8f8f8);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(248, 180, 217, 0.2);
+            text-align: left;
+            position: relative;
+        }
+
+        .letter-card::before {
+            content: '💌';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 30px;
+        }
+
+        .letter-greeting {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Letter content - CUSTOMIZE THIS */
+        .letter-content {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-color);
+            line-height: 1.9;
+        }
+
+        .letter-content p {
+            margin-bottom: 16px;
+        }
+
+        .letter-signature {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* ========================================
+           MEMORY GALLERY
+        ======================================== */
+        .gallery-section {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.8s ease 0.3s, max-height 0.8s ease 0.3s;
+            margin-top: 50px;
+        }
+
+        .gallery-section.visible {
+            opacity: 1;
+            max-height: 2000px;
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Image caption overlay */
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 15px 15px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           CONFETTI STYLES
+        ======================================== */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: confetti-fall linear forwards;
+        }
+
+        .confetti.circle {
+            border-radius: 50%;
+        }
+
+        .confetti.square {
+            border-radius: 2px;
+        }
+
+        .confetti.triangle {
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 12px solid currentColor;
+            background: transparent !important;
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .footer-heart {
+            color: var(--primary-color);
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .letter-card {
+                padding: 25px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .surprise-btn {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ========================================
+           MUSIC NOTIFICATION (optional visual cue)
+        ======================================== */
+        .music-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 100;
+        }
+
+        .music-indicator.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-bars {
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 16px;
+        }
+
+        .music-bar {
+            width: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            animation: music-wave 0.8s ease infinite;
+        }
+
+        .music-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+        .music-bar:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+        .music-bar:nth-child(3) { height: 10px; animation-delay: 0.4s; }
+
+        @keyframes music-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.5); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Main Title - Customize the name! -->
+            <h1 class="birthday-title">Happy Birthday!</h1>
+            
+            <!-- Subtitle - CUSTOMIZE THIS MESSAGE -->
+            <p class="subtitle">Wishing you a day filled with love, joy, and wonderful memories 🎂</p>
+            
+            <!-- Surprise Button -->
+            <button class="surprise-btn" id="surpriseBtn">
+                <span>Click for Surprise</span>
+                <span>🎁</span>
+            </button>
+        </section>
+
+        <!-- Hidden Letter Section (appears on click) -->
+        <section class="letter-section" id="letterSection">
+            <div class="letter-card">
+                <!-- Letter Greeting - CUSTOMIZE -->
+                <p class="letter-greeting">Dear Special One,</p>
+                
+                <!-- Letter Content - CUSTOMIZE THIS -->
+                <div class="letter-content">
+                    <p>
+                        On this beautiful day, I want you to know just how incredibly special you are. 
+                        Your smile lights up every room, and your kindness touches everyone around you.
+                    </p>
+                    <p>
+                        May this year bring you endless happiness, exciting adventures, and all the 
+                        dreams your heart desires. You deserve nothing but the absolute best!
+                    </p>
+                    <p>
+                        Thank you for being such an amazing person and for all the wonderful memories 
+                        we've shared together. Here's to many more years of joy and laughter! 🌟
+                    </p>
+                </div>
+                
+                <!-- Signature - CUSTOMIZE -->
+                <p class="letter-signature">With all my love ❤️</p>
+            </div>
+        </section>
+
+        <!-- Memory Gallery (appears on click) -->
+        <section class="gallery-section" id="gallerySection">
+            <h2 class="gallery-title">✨ Our Beautiful Memories ✨</h2>
+            
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 - REPLACE image src -->
+                <div class="gallery-item">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop)" alt="Memory 1">
+                    <div class="gallery-caption">A special moment 💕</div>
+                </div>
+                
+                <!-- Gallery Item 2 - REPLACE image src -->
+                <div class="gallery-item">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=400&h=400&fit=crop)" alt="Memory 2">
+                    <div class="gallery-caption">Together forever 🌸</div>
+                </div>
+                
+                <!-- Gallery Item 3 - REPLACE image src -->
+                <div class="gallery-item">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400&h=400&fit=crop)" alt="Memory 3">
+                    <div class="gallery-caption">Celebration time 🎉</div>
+                </div>
+                
+                <!-- Gallery Item 4 - REPLACE image src -->
+                <div class="gallery-item">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400&h=400&fit=crop)" alt="Memory 4">
+                    <div class="gallery-caption">Pure happiness ✨</div>
+                </div>
+                
+                <!-- Gallery Item 5 - REPLACE image src -->
+                <div class="gallery-item">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop)" alt="Memory 5">
+                    <div class="gallery-caption">Making memories 💫</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <span class="footer-heart">♥</span> just for you</p>
+        </footer>
+    </div>
+
+    <!-- Music Indicator -->
+    <div class="music-indicator" id="musicIndicator">
+        <div class="music-bars">
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+        </div>
+        <span>Playing music</span>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <!-- REPLACE with your own audio file or use a different URL -->
+    <audio id="bgMusic" loop>
+        <source src="[soundhelix.com](https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3)" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* ========================================
+           JAVASCRIPT - Birthday Surprise Logic
+        ======================================== */
+
+        // DOM Elements
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const letterSection = document.getElementById('letterSection');
+        const gallerySection = document.getElementById('gallerySection');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIndicator = document.getElementById('musicIndicator');
+
+        // Track if surprise has been revealed
+        let surpriseRevealed = false;
+
+        /* ----------------------------------------
+           SURPRISE BUTTON CLICK HANDLER
+        ---------------------------------------- */
+        surpriseBtn.addEventListener('click', () => {
+            if (surpriseRevealed) return;
+            
+            surpriseRevealed = true;
+            
+            // Update button appearance
+            surpriseBtn.classList.add('clicked');
+            surpriseBtn.innerHTML = '<span>Surprise! 🎉</span>';
+            
+            // Show hidden sections with fade-in
+            letterSection.classList.add('visible');
+            gallerySection.classList.add('visible');
+            
+            // Launch confetti celebration
+            launchConfetti();
+            
+            // Play background music
+            playMusic();
+            
+            // Scroll to letter after animation starts
+            setTimeout(() => {
+                letterSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }, 300);
+        });
+
+        /* ----------------------------------------
+           CONFETTI ANIMATION
+        ---------------------------------------- */
+        function launchConfetti() {
+            const colors = [
+                '#f8b4d9', // pink
+                '#a8d5e5', // blue
+                '#ffd6a5', // peach
+                '#b5e8c3', // mint
+                '#ddb4f8', // lavender
+                '#f8d6b4'  // coral
+            ];
+            
+            const shapes = ['circle', 'square', 'triangle'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    createConfetti(colors, shapes);
+                }, i * 30); // Stagger the confetti
+            }
+        }
+
+        function createConfetti(colors, shapes) {
+            const confetti = document.createElement('div');
+            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            confetti.classList.add('confetti', shape);
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = shape !== 'triangle' ? color : 'transparent';
+            confetti.style.color = color; // For triangle border
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.width = (Math.random() * 8 + 8) + 'px';
+            confetti.style.height = (Math.random() * 8 + 8) + 'px';
+            
+            document.body.appendChild(confetti);
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        /* ----------------------------------------
+           MUSIC PLAYBACK
+        ---------------------------------------- */
+        function playMusic() {
+            bgMusic.volume = 0.3; // Set a comfortable volume
+            
+            // Attempt to play (may be blocked by browser autoplay policy)
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Music started successfully
+                    musicIndicator.classList.add('visible');
+                    
+                    // Hide indicator after 5 seconds
+                    setTimeout(() => {
+                        musicIndicator.classList.remove('visible');
+                    }, 5000);
+                }).catch(error => {
+                    // Autoplay was prevented - music won't play
+                    console.log('Music autoplay prevented by browser');
+                });
+            }
+        }
+
+        /* ----------------------------------------
+           ADDITIONAL CONFETTI BURSTS
+           (triggered at intervals for extra effect)
+        ---------------------------------------- */
+        function additionalConfettiBursts() {
+            if (!surpriseRevealed) return;
+            
+            // Smaller burst of confetti
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createConfetti(
+                        ['#f8b4d9', '#a8d5e5', '#ffd6a5', '#b5e8c3'],
+                        ['circle', 'square']
+                    );
+                }, i * 50);
+            }
+        }
+
+        // Optional: Add confetti burst every 10 seconds after reveal
+        setInterval(() => {
+            if (surpriseRevealed && Math.random() > 0.7) {
+                additionalConfettiBursts();
+            }
+        }, 10000);
+
+        /* ----------------------------------------
+           INTERSECTION OBSERVER FOR GALLERY
+           (adds subtle animation when gallery comes into view)
+        ---------------------------------------- */
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize gallery items as hidden
+        galleryItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
